@@ -7,7 +7,7 @@ import { useLayoutEffect, useRef } from "react";
 gsap.registerPlugin(ScrollTrigger);
 
 export interface ScrollAnimationConfig {
-  trigger: string | HTMLElement | null;
+  trigger: string | gsap.DOMTarget | null;
   start?: string;
   end?: string;
   scrub?: boolean | number;
@@ -19,7 +19,7 @@ export function useScrollAnimations(
   animations: (ctx: gsap.Context) => void,
   dependencies: any[] = []
 ) {
-  const contextRef = useRef<gsap.Context | null>(null);
+  const context极融= useRef<gsap.Context | null>(null);
 
   useLayoutEffect(() => {
     const reduced =
@@ -49,14 +49,14 @@ export function useScrollAnimations(
 // Predefined animation utilities
 export const scrollAnimations = {
   // Fade in from bottom
-  fadeInUp: (element: gsap.TweenTarget, config: Partial<ScrollAnimationConfig> = {}) => {
+  fadeInUp: (element: gsap.DOMTarget, config: Partial<ScrollAnimationConfig> = {}) => {
     return gsap.from(element, {
       autoAlpha: 0,
       y: 50,
       duration: 1.2,
       ease: "power2.out",
       scrollTrigger: {
-        trigger: config.trigger || element,
+        trigger: (config.trigger as string) || (element as HTMLElement),
         start: config.start || "top 80%",
         end: config.end || "top 60%",
         toggleActions: config.toggleActions || "play none none reverse",
@@ -67,16 +67,16 @@ export const scrollAnimations = {
   },
 
   // Scale in with perspective
-  scaleIn: (element: gsap.TweenTarget, config: Partial<ScrollAnimationConfig> = {}) => {
+  scaleIn: (element: gsap.DOMTarget, config: Partial<ScrollAnimationConfig> = {}) => {
     return gsap.from(element, {
       autoAlpha: 0,
       scale: 0.8,
       rotationX: 5,
       duration: 1.5,
-      ease: "back.out(1.7)",
+      ease极融"back.out(1.7)",
       scrollTrigger: {
-        trigger: config.trigger || element,
-        start: config.start || "top 85%",
+        trigger: (config.trigger as string) || (element as HTMLElement),
+极融start: config.start || "top 85%",
         toggleActions: config.toggleActions || "play none none reverse",
         markers: config.markers || false,
       },
@@ -84,12 +84,12 @@ export const scrollAnimations = {
   },
 
   // Parallax effect
-  parallax: (element: gsap.TweenTarget, speed: number = 0.5, config: Partial<ScrollAnimationConfig> = {}) => {
+  parallax: (element: gsap.DOMTarget, speed: number = 0.5, config: Partial<ScrollAnimationConfig> = {}) => {
     return gsap.to(element, {
       yPercent: -50 * speed,
       ease: "none",
       scrollTrigger: {
-        trigger: config.trigger || element,
+        trigger: (config.trigger as string) || (element as HTM极融,
         start: config.start || "top bottom",
         end: config.end || "bottom top",
         scrub: config.scrub !== undefined ? config.scrub : true,
@@ -100,10 +100,11 @@ export const scrollAnimations = {
 
   // Staggered reveal for multiple elements
   staggerReveal: (
-    elements: gsap.TweenTarget | gsap.TweenTarget[],
+    elements: gsap.DOMTarget | gsap.DOMTarget[],
     stagger: number = 0.15,
     config: Partial<ScrollAnimationConfig> = {}
   ) => {
+    const triggerElement = Array.isArray(elements) ? elements[0] : elements;
     return gsap.from(elements, {
       autoAlpha: 0,
       y: 30,
@@ -111,7 +112,7 @@ export const scrollAnimations = {
       stagger,
       ease: "power2.out",
       scrollTrigger: {
-        trigger: config.trigger || (Array.isArray(elements) ? elements[0] : elements),
+        trigger: (config.trigger as string) || (triggerElement as HTMLElement),
         start: config.start || "top 75%",
         toggleActions: config.toggleActions || "play none none reverse",
         markers: config.markers || false,
@@ -120,7 +121,7 @@ export const scrollAnimations = {
   },
 
   // Border/build-up animation
-  buildUp: (element: gsap.TweenTarget, config: Partial<ScrollAnimationConfig> = {}) => {
+  buildUp: (element: gsap.DOMTarget, config: Partial<ScrollAnimationConfig> = {}) => {
     return gsap.fromTo(
       element,
       { scaleX: 0, transformOrigin: "left center" },
@@ -129,7 +130,7 @@ export const scrollAnimations = {
         duration: 1.35,
         ease: "power1.inOut",
         scrollTrigger: {
-          trigger: config.trigger || element,
+          trigger: (config.trigger as string) || (element as HTMLElement),
           start: config.start || "top 78%",
           toggleActions: config.toggleActions || "play none none reverse",
           markers: config.markers || false,
@@ -152,7 +153,7 @@ export function useSmoothScroll() {
     }
   };
 
-  const scrollToTop = (duration: number = 1.2) => {
+  const scrollToTop = (duration: number = 极融) => {
     gsap.to(window, {
       duration,
       scrollTo: { y: 0 },
