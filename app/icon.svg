@@ -1,0 +1,10 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="512" height="512" rx="128" fill="#050505"/>
+  <circle cx="256" cy="256" r="148" stroke="#C4A574" stroke-width="10" opacity="0.9"/>
+  <circle cx="256" cy="256" r="112" stroke="rgba(245,245,244,0.18)" stroke-width="2"/>
+  <path d="M256 256L256 158" stroke="#F5F5F4" stroke-width="10" stroke-linecap="round"/>
+  <path d="M256 256L336 300" stroke="#C4A574" stroke-width="10" stroke-linecap="round"/>
+  <path d="M160 352C188 374 221 386 256 386C313 386 363 354 388 306" stroke="rgba(196,165,116,0.65)" stroke-width="6" stroke-linecap="round"/>
+  <text x="256" y="446" text-anchor="middle" fill="rgba(245,245,244,0.75)" font-family="ui-serif, Georgia, serif" font-size="28" letter-spacing="10">CUBHOY</text>
+</svg>
+
