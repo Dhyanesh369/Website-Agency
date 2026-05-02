@@ -19,7 +19,7 @@ export function useScrollAnimations(
   animations: (ctx: gsap.Context) => void,
   dependencies: any[] = []
 ) {
-  const context极融= useRef<gsap.Context | null>(null);
+  const contextRef = useRef<gsap.Context | null>(null);
 
   useLayoutEffect(() => {
     const reduced =
